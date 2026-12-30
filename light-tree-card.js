@@ -1,6 +1,6 @@
 /* Light Tree Card – a decorated tree that glows like your light: colour, brightness and effect, with controls.
    All Home Assistant languages, follows the user's language.  MIT License – see LICENSE */
-const LTC_VERSION = '1.0.0';
+const LTC_VERSION = '1.1.0';
 // English and German are built in. All other languages of Home Assistant are in light-tree-card-lang.js (made from translations/*.json) and are loaded when needed.
 const LTC_ALIAS = { 'es-419': 'es', gsw: 'de', nn: 'nb', no: 'nb' };
 const LTC_CODES = ['af', 'ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'cy', 'da', 'el', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fr', 'fy', 'ga', 'gl', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'ko', 'lb', 'lt', 'lv', 'mk', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt', 'pt-BR', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sr-Latn', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant'];
@@ -159,6 +159,6 @@ ${c.compact ? '' : `<div class="ct">${dim ? `<div class="ro"><span class="lb">${
 }
 if (!customElements.get('light-tree-card')) customElements.define('light-tree-card', LightTreeCard);
 window.customCards = window.customCards || [];
-if (!window.customCards.some((c) => c.type === 'light-tree-card')) window.customCards.push({ type: 'light-tree-card', name: 'Light Tree Card', description: 'A decorated tree that glows like your light', documentationURL: 'https://github.com/matthiasnattke/light-tree-card', getEntitySuggestion: (h, id) => (ltcIs(h, id) ? { config: { type: 'custom:light-tree-card', entity: id } } : null) });
+if (!window.customCards.some((c) => c.type === 'light-tree-card')) window.customCards.push({ type: 'light-tree-card', name: 'Light Tree Card', description: 'A decorated tree that glows like your light', preview: true, documentationURL: 'https://github.com/matthiasnattke/light-tree-card', getEntitySuggestion: (h, id) => (ltcIs(h, id) ? { config: { type: 'custom:light-tree-card', entity: id } } : null) });
 console.info(`%c LIGHT-TREE-CARD %c ${LTC_VERSION} `, 'color:#fff;background:#2f7d3a;font-weight:700', 'color:#2f7d3a;background:#fff');
 { const el = document.querySelector('home-assistant'); if (el && el.hass) LTC_LANG(el.hass); }
